@@ -1,0 +1,40 @@
+﻿@model WebApplication1.Models.Dish
+
+@{
+    ViewData["Title"] = "Создать блюдо";
+}
+@if (ViewBag.ErrorMessage != null)
+{
+        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+@if (ViewBag.Message != null)
+{
+        <div class="alert alert-success">@ViewBag.Message</div>
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <h2>Добавить новое блюдо</h2>
+
+            <form asp-action="Create" method="post">
+                <div class="form-group">
+                    <label asp-for="Name" class="control-label">Название блюда</label>
+                    <input asp-for="Name" class="form-control" placeholder="Введите название" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Price" class="control-label">Цена</label>
+                    <input asp-for="Price" class="form-control" placeholder="Введите цену" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <a asp-controller="Dish" asp-action="Index" class="btn btn-secondary">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

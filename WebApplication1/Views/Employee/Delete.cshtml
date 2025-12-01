@@ -1,0 +1,23 @@
+﻿@model WebApplication1.Models.Employee
+
+@{
+    ViewData["Title"] = "Удалить сотрудника";
+}
+
+<h2>Удалить сотрудника</h2>
+<div>
+    <h4>Вы уверены, что хотите удалить этого сотрудника?</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Имя</dt>
+        <dd class="col-sm-10">@Model.Name</dd>
+        <dt class="col-sm-2">Должность</dt>
+        <dd class="col-sm-10">@Model.Position</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="EmpId" />
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a asp-controller="Employee" asp-action="Index" class="btn btn-secondary ms-2">Отмена</a>
+    </form>
+</div>

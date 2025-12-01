@@ -1,0 +1,21 @@
+﻿@model WebApplication1.Models.OrderDish
+@{
+    ViewData["Title"] = "Удалить блюдо";
+}
+
+<h2>Удалить блюдо из заказа</h2>
+<div>
+    <h4>Вы уверены, что хотите удалить это блюдо из заказа?</h4>
+    <dl class="row">
+        <dt class="col-sm-3">Блюдо</dt>
+        <dd class="col-sm-9">@Model.Dish?.Name</dd>
+        <dt class="col-sm-3">Количество</dt>
+        <dd class="col-sm-9">@Model.Quantity</dd>
+    </dl>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="OrderId" />
+        <input type="hidden" asp-for="DishId" />
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a asp-action="Index" asp-route-orderId="@Model.OrderId" class="btn btn-secondary ms-2">Отмена</a>
+    </form>
+</div>

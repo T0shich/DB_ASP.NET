@@ -1,0 +1,46 @@
+﻿@model IEnumerable<WebApplication1.Models.Dish>
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+
+@{
+    ViewData["Title"] = "Список блюд";
+    var role = HttpContextAccessor.HttpContext.Session.GetString("Role");
+    bool isAdmin = role == "Admin";
+}
+
+<h2>Список блюд</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Название</th>
+            <th>Цена</th>
+            <th class="text-center">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var dish in Model)
+        {
+                <tr>
+                    <td>@dish.DishId</td>
+                    <td>@dish.Name</td>
+                    <td>@dish.Price</td>
+                @if (isAdmin)
+                {
+                    
+               
+                    <td class="text-center">
+                        <a asp-controller="Dish" asp-action="Edit" asp-route-id="@dish.DishId" class="btn btn-warning btn-sm me-2">Редактировать</a>
+                        <a asp-controller="Dish" asp-action="Delete" asp-route-id="@dish.DishId" class="btn btn-danger btn-sm">Удалить</a>
+                    </td>
+                }
+                </tr>
+        }
+    </tbody>
+</table>
+@if (isAdmin)
+{
+    <a asp-controller="Dish" asp-action="Create" class="btn btn-success mt-3">Добавить блюдо</a>
+}

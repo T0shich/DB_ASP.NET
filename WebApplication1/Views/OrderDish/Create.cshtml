@@ -1,0 +1,42 @@
+﻿@model WebApplication1.Models.OrderDish
+@{
+    ViewData["Title"] = "Добавить блюдо";
+    var dishes = ViewBag.Dishes as List<WebApplication1.Models.Dish>;
+    var orders = ViewBag.Orders as List<WebApplication1.Models.Order>;
+}
+
+<h2>Добавить блюдо в заказ</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="OrderId">Заказ</label>
+        <select asp-for="OrderId" class="form-control">
+            <option value="">-- Выберите заказ --</option>
+            @foreach (var order in orders)
+            {
+                    <option value="@order.Id">
+                        №@order.Id (@order.OrderDate.ToShortDateString(), @order.CustomerName)
+                    </option>
+            }
+        </select>
+        <span asp-validation-for="OrderId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DishId">Блюдо</label>
+        <select asp-for="DishId" class="form-control">
+            <option value="">-- Выберите блюдо --</option>
+            @foreach (var dish in dishes)
+            {
+                    <option value="@dish.DishId">@dish.Name (@dish.Price)</option>
+            }
+        </select>
+        <span asp-validation-for="DishId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Quantity">Количество</label>
+        <input asp-for="Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2 ms-2">Назад</a>
+</form>

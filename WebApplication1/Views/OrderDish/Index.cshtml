@@ -1,0 +1,48 @@
+﻿@model IEnumerable<WebApplication1.Models.OrderDish>
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Список позиций заказов";
+    var role = HttpContextAccessor.HttpContext.Session.GetString("Role");
+    bool isAdmin = role == "Admin";
+}
+
+<h2>Список блюд в заказах</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Заказ №</th>
+            <th>Клиент</th>
+            <th>Блюдо</th>
+            <th>Количество</th>
+            <th>Цена (₽)</th>
+            <th>Сумма (₽)</th>
+            <th class="text-center">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var od in Model)
+        {
+                <tr>
+                    <td>@od.OrderId</td>
+                    <td>@od.Order?.CustomerName</td>
+                    <td>@od.Dish?.Name</td>
+                    <td>@od.Quantity</td>
+                    <td>@od.Dish?.Price.ToString("F2")</td>
+                    <td>@((od.Dish != null) ? (od.Dish.Price * od.Quantity).ToString("F2") : "—")</td>
+                @if (isAdmin)
+                {
+                    <td class="text-center">
+                        <a asp-controller="OrderDish" asp-action="Edit" asp-route-orderId="@od.OrderId" asp-route-dishId="@od.DishId" class="btn btn-warning btn-sm me-2">Редактировать</a>
+                        <a asp-controller="OrderDish" asp-action="Delete" asp-route-orderId="@od.OrderId" asp-route-dishId="@od.DishId" class="btn btn-danger btn-sm me-2">Удалить</a>
+                    </td>
+                }
+                </tr>
+        }
+    </tbody>
+</table>
+@if (isAdmin)
+                {
+<a asp-controller="OrderDish" asp-action="Create" class="btn btn-success mt-3">Добавить позицию</a>
+                }

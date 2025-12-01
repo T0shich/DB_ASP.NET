@@ -1,0 +1,40 @@
+﻿@model WebApplication1.Models.Order
+@{
+    ViewData["Title"] = "Создать заказ";
+    var employees = ViewBag.Employees as List<WebApplication1.Models.Employee>;
+}
+
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+@if (ViewBag.ErrorMessage != null)
+{
+        <div class="alert alert-danger">@Html.Raw(ViewBag.ErrorMessage)</div>
+}
+
+<form asp-action="Create" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="CustomerName" class="form-label">Имя клиента</label>
+        <input asp-for="CustomerName" class="form-control" placeholder="Введите имя клиента" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="OrderDate" class="form-label">Дата заказа</label>
+        <input asp-for="OrderDate" class="form-control" type="date" />
+        <span asp-validation-for="OrderDate" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="EmployeeId" class="form-label">Сотрудник</label>
+        <select asp-for="EmployeeId" class="form-select">
+            <option value="">-- Выберите сотрудника --</option>
+            @foreach (var emp in employees)
+            {
+                    <option value="@emp.EmpId">@emp.Name (@emp.Position)</option>
+            }
+        </select>
+        <span asp-validation-for="EmployeeId" class="text-danger"></span>
+    </div>
+    <div class="col-12 mt-2">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Назад</a>
+    </div>
+</form>
